@@ -29,7 +29,7 @@ Open terminal:
 
 ```powershell
 cd "C:\Users\LOQ\Desktop\New folder (12)\new_3omda"
-npm install
+npm.cmd install
 ```
 
 Create/update `.env` in `new_3omda` with valid values:
@@ -60,12 +60,14 @@ Notes:
 Run backend:
 
 ```powershell
-npm run dev
+npm.cmd run dev
 ```
 
 Expected log:
 - `DB connected successfully`
 - `Example app listening on port 5000!`
+
+If MongoDB is unavailable, the backend now exits immediately with a clear error instead of continuing in a broken state.
 
 ## 4) Frontend Setup (`gait-sentinel-main`)
 
@@ -73,7 +75,7 @@ Open another terminal:
 
 ```powershell
 cd "C:\Users\LOQ\Desktop\New folder (12)\newwwwwwwwww_3omda\gait-sentinel-main"
-npm install
+npm.cmd install
 ```
 
 Create `.env` (optional but recommended) in `gait-sentinel-main`:
@@ -86,7 +88,7 @@ VITE_SERVER_BASE_URL=http://localhost:5000
 Run frontend on fixed port:
 
 ```powershell
-npm run dev -- --host --port 5173 --strictPort
+npm.cmd run dev -- --host --port 5173 --strictPort
 ```
 
 Open:
@@ -139,6 +141,15 @@ Get-Process -Name node,npm -ErrorAction SilentlyContinue | Stop-Process -Force
 - Start local MongoDB service, or
 - Use valid `MONGODB_URI` from Atlas with correct user/password and network access.
 
+Useful Windows checks:
+
+```powershell
+Get-Service | Where-Object { $_.Name -like "*mongo*" -or $_.DisplayName -like "*mongo*" }
+Start-Service MongoDB
+```
+
+If `MongoDB` is not the exact service name on your machine, use the service name returned by the first command.
+
 ## 8) Production/Shared-Network Notes
 
 - Replace localhost URLs with server IP/domain in:
@@ -148,8 +159,7 @@ Get-Process -Name node,npm -ErrorAction SilentlyContinue | Stop-Process -Force
 
 ## 9) Docker: Start All Apps Together
 
-This project currently has no Docker files in repo.  
-Create these 3 files first, then run one command.
+This repo now includes the Docker files below. You can use them directly or recreate them on another machine.
 
 ### 9.1 Create backend Dockerfile
 
